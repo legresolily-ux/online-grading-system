@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IT Department Grading System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#A82323;
+text-align:center;
+margin:0;
+padding:20px;
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:center;
+background:#1e3a8a;
+color:white;
+padding:15px;
+margin:0;
+border-radius:8px 8px 0 0;
+gap:15px;
+box-shadow:0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.logo{
+width:60px;
+height:60px;
+background:white;
+border-radius:50%;
+padding:5px;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0px 2px 4px rgba(0,0,0,0.1);
+}
+
+h1{
+margin:0;
+font-size:28px;
+letter-spacing:1px;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+background:white;
+padding:20px;
+box-shadow:0px 0px 10px gray;
+border-radius:8px;
+}
+
+.input-section{
+background:#f3f4f6;
+padding:20px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.input-group{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+margin-bottom:15px;
+}
+
+input{
+padding:10px;
+border:1px solid #d1d5db;
+border-radius:4px;
+font-size:14px;
+}
+
+#name{
+width:200px;
+}
+
+input[type="number"]{
+width:110px;
+}
+
+button{
+padding:10px 16px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+font-weight:bold;
+font-size:14px;
+transition:all 0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.add{
+background:#16a34a;
+color:white;
+width:150px;
+}
+
+.add:hover{
+background:#15803d;
+}
+
+.edit{
+background:#f59e0b;
+color:white;
+padding:6px 10px;
+font-size:12px;
+}
+
+.edit:hover{
+background:#d97706;
+}
+
+.delete{
+background:#dc2626;
+color:white;
+padding:6px 10px;
+font-size:12px;
+}
+
+.delete:hover{
+background:#b91c1c;
+}
+
+.cancel{
+background:#6b7280;
+color:white;
+padding:6px 10px;
+font-size:12px;
+}
+
+.cancel:hover{
+background:#4b5563;
+}
+
+.save{
+background:#3b82f6;
+color:white;
+padding:6px 10px;
+font-size:12px;
+}
+
+.save:hover{
+background:#1d4ed8;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table,th,td{
+border:1px solid #d1d5db;
+}
+
+th{
+background:#374151;
+color:white;
+padding:12px;
+font-weight:bold;
+}
+
+td{
+padding:10px;
+text-align:center;
+}
+
+tbody tr:nth-child(even){
+background:#f9fafb;
+}
+
+tbody tr:hover{
+background:#f3f4f6;
+}
+
+.action-buttons{
+display:flex;
+gap:5px;
+justify-content:center;
+}
+
+.edit-row{
+display:none;
+}
+
+.edit-row input{
+width:80px;
+padding:5px;
+}
+
+.edit-row input[data-field="name"]{
+width:150px;
+}
+
+.empty-message{
+text-align:center;
+padding:40px;
+color:#6b7280;
+font-size:16px;
+}
+
+.stats{
+display:flex;
+justify-content:space-around;
+margin-top:20px;
+padding:15px;
+background:#f3f4f6;
+border-radius:8px;
+flex-wrap:wrap;
+}
+
+.stat-item{
+flex:1;
+min-width:150px;
+padding:10px;
+}
+
+.stat-value{
+font-size:24px;
+font-weight:bold;
+color:#1e3a8a;
+}
+
+.stat-label{
+font-size:12px;
+color:#6b7280;
+margin-top:5px;
+}
+.logo img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:0px 2px 4px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+   <div class="header">
+  <!-- Logo image -->
+  <div class="logo">
+    <img src="IT logo.jpg" alt="IT Logo" style="width:60px; height:60px; border-radius:50%; object-fit:cover;">
+  </div>
+  
+  <!-- Title -->
+  <h1>IT Department Grading System</h1>
+</div>
+
+
+<div class="container">
+
+<div class="input-section">
+<h2 style="margin-top:0; color:#374151;"></h2>
+
+<div class="input-group">
+<input type="text" id="name" placeholder="Student Name">
+<input type="number" id="sa301" placeholder="SA 301" min="0" max="100">
+<input type="number" id="ite4" placeholder="IT E4" min="0" max="100">
+<input type="number" id="ias302" placeholder="IAS 302" min="0" max="100">
+<input type="number" id="ite3" placeholder="IT E3" min="0" max="100">
+<input type="number" id="sia302" placeholder="SIA 302" min="0" max="100">
+<input type="number" id="capstone" placeholder="CAPSTONE" min="0" max="100">
+</div>
+
+<div style="text-align:center;">
+<button class="add" onclick="addStudent()">+ Submit</button>
+</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>SA 301</th>
+<th>IT ELECT 4</th>
+<th>IAS 302</th>
+<th>IT ELECT 3</th>
+<th>SIA 302</th>
+<th>CAPSTONE</th>
+<th>Average</th>
+<th>Grade</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+<tr>
+<td colspan="10" class="empty-message">No students added yet. Add a student to get started.</td>
+</tr>
+</tbody>
+
+</table>
+
+<div class="stats" id="statsSection" style="display:none;">
+<div class="stat-item">
+<div class="stat-value" id="totalStudents">0</div>
+<div class="stat-label">Total Students</div>
+</div>
+<div class="stat-item">
+<div class="stat-value" id="classAverage">0.00</div>
+<div class="stat-label">Class Average</div>
+</div>
+<div class="stat-item">
+<div class="stat-value" id="highestAverage">0.00</div>
+<div class="stat-label">Highest Average</div>
+</div>
+<div class="stat-item">
+<div class="stat-value" id="lowestAverage">0.00</div>
+<div class="stat-label">Lowest Average</div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+let students = [];
+
+function addStudent(){
+
+let name = document.getElementById("name").value.trim();
+let sa301 = parseFloat(document.getElementById("sa301").value);
+let ite4 = parseFloat(document.getElementById("ite4").value);
+let ias302 = parseFloat(document.getElementById("ias302").value);
+let ite3 = parseFloat(document.getElementById("ite3").value);
+let sia302 = parseFloat(document.getElementById("sia302").value);
+let capstone = parseFloat(document.getElementById("capstone").value);
+
+if(name === ""){
+alert("Please enter student name");
+return;
+}
+
+if(isNaN(sa301) || isNaN(ite4) || isNaN(ias302) || isNaN(ite3) || isNaN(sia302) || isNaN(capstone)){
+alert("Please enter all grades");
+return;
+}
+
+if(sa301 < 0 || sa301 > 100 || ite4 < 0 || ite4 > 100 || ias302 < 0 || ias302 > 100 || 
+   ite3 < 0 || ite3 > 100 || sia302 < 0 || sia302 > 100 || capstone < 0 || capstone > 100){
+alert("Grades must be between 0 and 100");
+return;
+}
+
+let student = {
+id: Date.now(),
+name: name,
+sa301: sa301,
+ite4: ite4,
+ias302: ias302,
+ite3: ite3,
+sia302: sia302,
+capstone: capstone
+};
+
+students.push(student);
+renderTable();
+clearFields();
+
+}
+
+function calculateAverage(student){
+return ((student.sa301 + student.ite4 + student.ias302 + student.ite3 + student.sia302 + student.capstone) / 6).toFixed(2);
+}
+
+function getGrade(average){
+average = parseFloat(average);
+if(average >= 90) return "A";
+if(average >= 80) return "B";
+if(average >= 70) return "C";
+if(average >= 60) return "D";
+return "F";
+}
+
+function renderTable(){
+
+let table = document.getElementById("tableBody");
+table.innerHTML = "";
+
+if(students.length === 0){
+table.innerHTML = '<tr><td colspan="10" class="empty-message">No students added yet. Add a student to get started.</td></tr>';
+document.getElementById("statsSection").style.display = "none";
+return;
+}
+
+students.forEach((student, index) => {
+let avg = calculateAverage(student);
+let grade = getGrade(avg);
+
+let row = table.insertRow();
+row.id = "row_" + student.id;
+
+row.insertCell(0).innerHTML = student.name;
+row.insertCell(1).innerHTML = student.sa301;
+row.insertCell(2).innerHTML = student.ite4;
+row.insertCell(3).innerHTML = student.ias302;
+row.insertCell(4).innerHTML = student.ite3;
+row.insertCell(5).innerHTML = student.sia302;
+row.insertCell(6).innerHTML = student.capstone;
+
+let avgCell = row.insertCell(7);
+avgCell.innerHTML = avg;
+avgCell.style.fontWeight = "bold";
+
+let gradeCell = row.insertCell(8);
+gradeCell.innerHTML = grade;
+gradeCell.style.fontWeight = "bold";
+
+if(grade === "A") gradeCell.style.color = "#059669";
+else if(grade === "B") gradeCell.style.color = "#2563eb";
+else if(grade === "C") gradeCell.style.color = "#f59e0b";
+else if(grade === "D") gradeCell.style.color = "#d97706";
+else gradeCell.style.color = "#dc2626";
+
+let actionCell = row.insertCell(9);
+actionCell.innerHTML = 
+'<div class="action-buttons">' +
+'<button class="edit" onclick="editStudent(' + student.id + ')">Edit</button> ' +
+'<button class="delete" onclick="deleteStudent(' + student.id + ')">Delete</button>' +
+'</div>';
+});
+
+updateStats();
+document.getElementById("statsSection").style.display = "flex";
+
+}
+
+function editStudent(id){
+
+let student = students.find(s => s.id === id);
+if(!student) return;
+
+let newName = prompt("Edit Name", student.name);
+if(newName === null) return;
+if(newName.trim() === ""){
+alert("Name cannot be empty");
+return;
+}
+
+let newSa301 = prompt("SA 301", student.sa301);
+if(newSa301 === null) return;
+newSa301 = parseFloat(newSa301);
+
+let newIte4 = prompt("IT ELECT 4", student.ite4);
+if(newIte4 === null) return;
+newIte4 = parseFloat(newIte4);
+
+let newIas302 = prompt("IAS 302", student.ias302);
+if(newIas302 === null) return;
+newIas302 = parseFloat(newIas302);
+
+let newIte3 = prompt("IT ELECT 3", student.ite3);
+if(newIte3 === null) return;
+newIte3 = parseFloat(newIte3);
+
+let newSia302 = prompt("SIA 302", student.sia302);
+if(newSia302 === null) return;
+newSia302 = parseFloat(newSia302);
+
+let newCapstone = prompt("CAPSTONE", student.capstone);
+if(newCapstone === null) return;
+newCapstone = parseFloat(newCapstone);
+
+if(isNaN(newSa301) || isNaN(newIte4) || isNaN(newIas302) || isNaN(newIte3) || isNaN(newSia302) || isNaN(newCapstone)){
+alert("Please enter valid grades");
+return;
+}
+
+if(newSa301 < 0 || newSa301 > 100 || newIte4 < 0 || newIte4 > 100 || newIas302 < 0 || newIas302 > 100 || 
+   newIte3 < 0 || newIte3 > 100 || newSia302 < 0 || newSia302 > 100 || newCapstone < 0 || newCapstone > 100){
+alert("Grades must be between 0 and 100");
+return;
+}
+
+student.name = newName.trim();
+student.sa301 = newSa301;
+student.ite4 = newIte4;
+student.ias302 = newIas302;
+student.ite3 = newIte3;
+student.sia302 = newSia302;
+student.capstone = newCapstone;
+
+renderTable();
+
+}
+
+function deleteStudent(id){
+
+if(!confirm("Are you sure you want to delete this student?")) return;
+
+students = students.filter(s => s.id !== id);
+renderTable();
+
+}
+
+function clearFields(){
+document.getElementById("name").value = "";
+document.getElementById("sa301").value = "";
+document.getElementById("ite4").value = "";
+document.getElementById("ias302").value = "";
+document.getElementById("ite3").value = "";
+document.getElementById("sia302").value = "";
+document.getElementById("capstone").value = "";
+document.getElementById("name").focus();
+}
+
+function updateStats(){
+
+if(students.length === 0) return;
+
+let totalStudents = students.length;
+let totalAverage = 0;
+let highestAvg = -Infinity;
+let lowestAvg = Infinity;
+
+students.forEach(student => {
+let avg = parseFloat(calculateAverage(student));
+totalAverage += avg;
+highestAvg = Math.max(highestAvg, avg);
+lowestAvg = Math.min(lowestAvg, avg);
+});
+
+let classAvg = (totalAverage / students.length).toFixed(2);
+
+document.getElementById("totalStudents").innerHTML = totalStudents;
+document.getElementById("classAverage").innerHTML = classAvg;
+document.getElementById("highestAverage").innerHTML = highestAvg.toFixed(2);
+document.getElementById("lowestAverage").innerHTML = lowestAvg.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
